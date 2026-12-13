@@ -1,132 +1,133 @@
 # AgroAsistan
 
-**AI-assisted farm cost management and farm-to-shelf traceability on a public blockchain test network**
+[English](README.en.md) | **Türkçe**
+
+**Yapay zekâ destekli çiftçi maliyet yönetimi ve herkese açık bir blokzincir test ağı üzerinde tarladan rafa izlenebilirlik**
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Solidity](https://img.shields.io/badge/Solidity-363636?logo=solidity&logoColor=white)
-![Polygon Amoy](https://img.shields.io/badge/Polygon-Amoy%20testnet-7B3FE4?logo=polygon&logoColor=white)
-![Status](https://img.shields.io/badge/status-academic%20prototype-lightgrey)
+![Polygon Amoy](https://img.shields.io/badge/Polygon-Amoy%20test%20a%C4%9F%C4%B1-7B3FE4?logo=polygon&logoColor=white)
+![Durum](https://img.shields.io/badge/durum-akademik%20prototip-lightgrey)
 
-> **This is a showcase repository.** The source code of AgroAsistan is kept in a private repository.
-> This repository contains documentation and application screenshots: what the system does, how it is designed and how it was tested.
+> **Bu bir tanıtım (showcase) deposudur.** AgroAsistan'ın kaynak kodu private bir depoda tutulmaktadır.
+> Bu depo; sistemin ne yaptığını, nasıl tasarlandığını ve nasıl test edildiğini anlatan dokümantasyonu ve uygulama ekran görüntülerini içerir.
 
-AgroAsistan is the graduation project of **Semih Kaan Çiler** for the Software Engineering department of
-**Konya Technical University (KTÜN)**, Türkiye.
-
----
-
-## Contents
-
-- [Project Overview](#project-overview)
-- [Problem Statement](#problem-statement)
-- [Key Features](#key-features)
-- [Application Screenshots](#application-screenshots)
-- [System Architecture](#system-architecture)
-- [Technology Stack](#technology-stack)
-- [Blockchain-Based Traceability](#blockchain-based-traceability)
-- [AI-Assisted Decision Support](#ai-assisted-decision-support)
-- [Security Considerations](#security-considerations)
-- [Testing and Quality Assurance](#testing-and-quality-assurance)
-- [Project Status](#project-status)
-- [About the Developer](#about-the-developer)
+AgroAsistan, **Semih Kaan Çiler**'in **Konya Teknik Üniversitesi (KTÜN)** Yazılım Mühendisliği bölümündeki bitirme projesidir.
 
 ---
 
-## Project Overview
+## İçindekiler
 
-AgroAsistan is an Android-focused Flutter application for four kinds of users: **farmers, wholesalers,
-retailers (markets)** and **institutions** such as provincial agriculture directorates or cooperatives.
+- [Proje Özeti](#proje-özeti)
+- [Problem Tanımı](#problem-tanımı)
+- [Temel Özellikler](#temel-özellikler)
+- [Uygulama Ekran Görüntüleri](#uygulama-ekran-görüntüleri)
+- [Sistem Mimarisi](#sistem-mimarisi)
+- [Teknoloji Yığını](#teknoloji-yığını)
+- [Blokzincir Tabanlı İzlenebilirlik](#blokzincir-tabanlı-i̇zlenebilirlik)
+- [Yapay Zekâ Destekli Karar Desteği](#yapay-zekâ-destekli-karar-desteği)
+- [Güvenlik](#güvenlik)
+- [Test ve Kalite Güvencesi](#test-ve-kalite-güvencesi)
+- [Proje Durumu](#proje-durumu)
+- [Geliştirici Hakkında](#geliştirici-hakkında)
 
-- Farmers keep their field, expense and profit/loss records on the phone, and these records work **offline**.
-- When a farmer lists a harvest, it becomes a **batch** on a shared marketplace. Wholesalers and markets make signed offers on it.
-- Every change of hands is written to a smart contract on the **Polygon Amoy test network**: harvest, sale,
-  delivery confirmation, transport, storage and shelf price.
-- A consumer can scan the QR code on the product. This opens a web page that **recomputes the record hashes in the
-  browser** and compares them with the contract, without installing an app or creating an account.
+---
 
-Users never pay transaction fees and do not need to understand cryptocurrency. A server-side relayer pays the fees.
-User actions such as harvests, sales and delivery responses must be signed with a key kept on the user's device, so the relayer cannot sign these actions on the user's behalf.
-The relayer has two separate administrative permissions on the contract: it assigns roles, and it starts account recovery.
+## Proje Özeti
 
-## Problem Statement
+AgroAsistan, Android odaklı bir Flutter uygulamasıdır. Dört tür kullanıcıya hizmet eder: **çiftçiler, toptancılar,
+marketler** ve il tarım müdürlüğü ya da kooperatif gibi **kurumlar**.
 
-Price transparency along the agricultural supply chain is low:
+- Çiftçi tarla, gider ve kâr-zarar kayıtlarını telefonunda tutar. Bu kayıtlar **internetsiz** çalışır.
+- Çiftçi hasadını pazara çıkardığında hasat, ortak pazarda bir **parti** olur. Toptancılar ve marketler bu partiye imzalı teklif verir.
+- Her el değiştirme **Polygon Amoy test ağındaki** bir akıllı sözleşmeye yazılır: hasat, satış,
+  teslim onayı, nakliye, depo ve raf fiyatı.
+- Tüketici ürün üzerindeki QR kodu okutur. Açılan web sayfası **kayıt özetlerini (hash) tarayıcıda yeniden hesaplar**
+  ve sözleşmedekiyle karşılaştırır. Bunun için uygulama yüklemek ya da hesap açmak gerekmez.
 
-- Farmers often do not know their real cost per field.
-- Consumers cannot see how much of the shelf price reached the producer.
-- Existing traceability claims are usually stored in a database that the publishing party can edit.
+Kullanıcılar işlem ücreti ödemez ve kripto para bilmek zorunda değildir. Ücretleri sunucu tarafındaki relayer (aktarıcı) öder.
+Hasat, satış ve teslim cevabı gibi kullanıcı işlemleri, kullanıcının cihazında tutulan anahtarla imzalanmak zorundadır. Bu yüzden relayer bu işlemleri kullanıcı adına imzalayamaz.
+Relayer'ın sözleşme üzerinde iki ayrı yönetim yetkisi vardır: rol atamak ve hesap kurtarmayı başlatmak.
 
-AgroAsistan explores three questions:
+## Problem Tanımı
 
-1. Can a farmer's bookkeeping stay simple and work without a connection?
-2. Can each hand-over in the chain be recorded in a way that makes **later rewriting by any single party, including the operator, detectable**?
-3. Can this be done without asking farmers to manage wallets or pay network fees?
+Tarım tedarik zincirinde fiyat şeffaflığı düşüktür:
 
-## Key Features
+- Çiftçiler çoğu zaman tarla başına gerçek maliyetlerini bilmez.
+- Tüketiciler raf fiyatının ne kadarının üreticiye ulaştığını göremez.
+- Mevcut izlenebilirlik beyanları genellikle, onu yayımlayan tarafın değiştirebildiği bir veritabanında tutulur.
 
-| Area | What it does |
+AgroAsistan üç soruyu araştırır:
+
+1. Çiftçinin muhasebesi sade kalıp bağlantı olmadan çalışabilir mi?
+2. Zincirdeki her el değiştirme, **işletmeci dahil herhangi bir tarafın sonradan yaptığı değişiklik tespit edilebilecek** şekilde kaydedilebilir mi?
+3. Bu, çiftçilerden cüzdan yönetmeleri ya da ağ ücreti ödemeleri istenmeden yapılabilir mi?
+
+## Temel Özellikler
+
+| Alan | Ne yapar |
 |---|---|
-| Field management | Fields, crops, expenses and operations; ÇKS (farmer registry) documents can be read with **on-device OCR** to pre-fill parcel, area, crop and location |
-| Cost and profit analysis | Per-field and per-period income, expense and net result; works offline on SQLite |
-| Marketplace | Farmers list batches; wholesalers and markets make offers; counter-offers and **partial sales** are supported |
-| Traceability | Harvest, sale, delivery, transport, storage and shelf-price steps are recorded on-chain as a hash-linked history |
-| Delivery confirmation | Sold goods are locked until the buyer confirms ("received") or rejects ("not received") within 3 days. After the deadline the seller can cancel the sale and take the goods back |
-| AI-assisted suggestions | Rule-based agronomic warnings, written in plain language with Gemini |
-| Plant disease pre-diagnosis | A leaf photo is sent to Gemini, which returns a possible disease, a confidence level and suggestions. The result is a preliminary assessment, not a diagnosis |
-| Trade analysis | For wholesalers and markets: purchases, sales, logistics costs and the margin left per kilogram |
-| Institution panel | Anonymous price indicators per product and province, from field to shelf, built only from public on-chain records |
-| Consumer verification page | A QR code opens a public page that re-verifies the product history against the contract |
-| Account recovery | A user who loses a phone verifies by SMS and gets a new wallet. The change takes effect after a waiting period, and the old wallet can still cancel it during that period |
+| Tarla yönetimi | Tarlalar, ürünler, giderler ve işlemler. ÇKS (Çiftçi Kayıt Sistemi) belgeleri **cihaz üzerinde metin tanıma (OCR)** ile okunarak parsel, alan, ürün ve konum bilgileri otomatik doldurulabilir |
+| Maliyet ve kâr analizi | Tarla ve dönem bazında gelir, gider ve net sonuç. SQLite üzerinde internetsiz çalışır |
+| Pazar | Çiftçiler parti ilan eder, toptancılar ve marketler teklif verir. Karşı teklif ve **kısmi satış** desteklenir |
+| İzlenebilirlik | Hasat, satış, teslim, nakliye, depo ve raf fiyatı adımları zincirde, birbirine hash ile bağlı bir geçmiş olarak kaydedilir |
+| Teslim onayı | Satılan mal, alıcı 3 gün içinde onaylayana ("teslim aldım") ya da reddedene ("almadım") kadar kilitli kalır. Süre dolunca satıcı satışı iptal edip malını geri alabilir |
+| Yapay zekâ destekli öneriler | Kural tabanlı tarımsal uyarılar, Gemini ile sade bir dille yazılır |
+| Bitki hastalığı ön teşhisi | Yaprak fotoğrafı Gemini'ye gönderilir; olası hastalık, güven düzeyi ve öneriler döner. Sonuç kesin teşhis değil, ön değerlendirmedir |
+| Ticaret analizi | Toptancı ve market için: alışlar, satışlar, lojistik masrafları ve kilo başına kalan tutar |
+| Kurum paneli | Ürün ve il bazında, tarladan rafa anonim fiyat göstergeleri. Yalnızca herkese açık zincir kayıtlarından hesaplanır |
+| Tüketici doğrulama sayfası | QR kod, ürün geçmişini sözleşmeye karşı yeniden doğrulayan herkese açık bir sayfa açar |
+| Hesap kurtarma | Telefonunu kaybeden kullanıcı SMS ile doğrulama yapar ve yeni bir cüzdan alır. Değişiklik bir bekleme süresinden sonra geçerli olur; eski cüzdan bu süre içinde değişikliği iptal edebilir |
 
-A more detailed description is in [docs/features.md](docs/features.md).
+Daha ayrıntılı açıklama: [docs/tr/features.md](docs/tr/features.md).
 
-## Application Screenshots
+## Uygulama Ekran Görüntüleri
 
-Actual application screens using demo data. The interface is in Turkish. Selected identifiers are redacted for privacy.
+Demo verilerle çalışan gerçek uygulama ekranlarıdır. Gizlilik için bazı tanımlayıcılar maskelenmiştir.
 
-### Farmer experience
+### Çiftçi deneyimi
 
-| Farmer dashboard | Field management | Financial analysis |
+| Çiftçi ana sayfası | Tarla yönetimi | Finansal analiz |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/home.png" alt="Farmer dashboard" width="230"> | <img src="assets/screenshots/field.png" alt="Field management" width="230"> | <img src="assets/screenshots/analysis.png" alt="Financial analysis" width="230"> |
+| <img src="assets/screenshots/home.png" alt="Çiftçi ana sayfası" width="230"> | <img src="assets/screenshots/field.png" alt="Tarla yönetimi" width="230"> | <img src="assets/screenshots/analysis.png" alt="Finansal analiz" width="230"> |
 
-### Farm operations and marketplace
+### Tarla işlemleri ve pazar
 
-| Sales, expenses and operations | Financial insights | Marketplace and offers |
+| Satışlar, giderler ve işlemler | Finansal içgörüler | Pazar ve teklifler |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/field-operations.png" alt="Sales, expenses and operations" width="230"> | <img src="assets/screenshots/insights.png" alt="Financial insights" width="230"> | <img src="assets/screenshots/marketplace.png" alt="Marketplace and offers" width="230"> |
+| <img src="assets/screenshots/field-operations.png" alt="Satışlar, giderler ve işlemler" width="230"> | <img src="assets/screenshots/insights.png" alt="Finansal içgörüler" width="230"> | <img src="assets/screenshots/marketplace.png" alt="Pazar ve teklifler" width="230"> |
 
-### Trade and institutional dashboards
+### Ticaret ve kurum panelleri
 
-| Wholesaler inventory | Trade analysis | Institution dashboard |
+| Toptancı stoğu | Ticaret analizi | Kurum paneli |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/wholesaler-home.png" alt="Wholesaler inventory" width="230"> | <img src="assets/screenshots/trade-analysis.png" alt="Trade analysis" width="230"> | <img src="assets/screenshots/institution-panel.png" alt="Institution dashboard" width="230"> |
+| <img src="assets/screenshots/wholesaler-home.png" alt="Toptancı stoğu" width="230"> | <img src="assets/screenshots/trade-analysis.png" alt="Ticaret analizi" width="230"> | <img src="assets/screenshots/institution-panel.png" alt="Kurum paneli" width="230"> |
 
-### Blockchain traceability
+### Blokzincir izlenebilirliği
 
-| Signed product history | Delivery and sale history |
+| İmzalı ürün geçmişi | Teslim ve satış geçmişi |
 | :---: | :---: |
-| <img src="assets/screenshots/traceability.png" alt="Signed product history" width="230"> | <img src="assets/screenshots/traceability-delivery.png" alt="Delivery and sale history" width="230"> |
+| <img src="assets/screenshots/traceability.png" alt="İmzalı ürün geçmişi" width="230"> | <img src="assets/screenshots/traceability-delivery.png" alt="Teslim ve satış geçmişi" width="230"> |
 
-### Consumer verification
+### Tüketici doğrulaması
 
-| Consumer verification certificate | Consumer verification timeline |
+| Ürün doğrulama belgesi | Doğrulama zaman çizelgesi |
 | :---: | :---: |
-| <img src="assets/screenshots/verification.png" alt="Consumer verification certificate" width="230"> | <img src="assets/screenshots/verification-timeline.png" alt="Consumer verification timeline" width="230"> |
+| <img src="assets/screenshots/verification.png" alt="Ürün doğrulama belgesi" width="230"> | <img src="assets/screenshots/verification-timeline.png" alt="Doğrulama zaman çizelgesi" width="230"> |
 
-## System Architecture
+## Sistem Mimarisi
 
 ```mermaid
 flowchart TB
-    subgraph Device["Android device · Flutter app"]
+    subgraph Device["Android cihaz · Flutter uygulaması"]
         direction LR
-        UI["Flutter UI"]
-        DB[("SQLite<br/>offline ledger")]
-        Q["Sync queue"]
-        KS["Secure storage<br/>user signing key"]
-        OCR["ML Kit OCR<br/>on-device"]
+        UI["Flutter arayüzü"]
+        DB[("SQLite<br/>çevrimdışı muhasebe")]
+        Q["Senkronizasyon kuyruğu"]
+        KS["Güvenli depo<br/>kullanıcının imza anahtarı"]
+        OCR["ML Kit OCR<br/>cihaz üzerinde"]
         OCR --> UI
         KS --> UI
         UI --> DB --> Q
@@ -134,188 +135,188 @@ flowchart TB
 
     subgraph Firebase["Firebase"]
         direction LR
-        AUTH["Authentication<br/>phone / SMS"]
-        CF["Cloud Functions · Node.js<br/>relayer · suggestions · diagnosis"]
-        FS[("Firestore<br/>backup + chain mirror")]
+        AUTH["Authentication<br/>telefon / SMS"]
+        CF["Cloud Functions · Node.js<br/>relayer · öneriler · teşhis"]
+        FS[("Firestore<br/>yedek + zincir kopyası")]
         FCM["Cloud Messaging"]
     end
 
-    subgraph Outside["Blockchain and external services"]
+    subgraph Outside["Blokzincir ve dış servisler"]
         direction LR
-        SC["Smart contract<br/>Polygon Amoy testnet"]
+        SC["Akıllı sözleşme<br/>Polygon Amoy test ağı"]
         GEM["Gemini API"]
-        WX["Weather + geocoding APIs"]
+        WX["Hava durumu + konum API'leri"]
     end
 
-    subgraph Public["Public verification · no account"]
+    subgraph Public["Herkese açık doğrulama · hesap gerekmez"]
         direction LR
-        C(["Consumer's browser"])
-        HOST["Firebase Hosting<br/>verification page"]
+        C(["Tüketicinin tarayıcısı"])
+        HOST["Firebase Hosting<br/>doğrulama sayfası"]
     end
 
-    UI -- "EIP-712 signed action" --> CF
-    Q -- "personal-record backup" --> FS
-    FS -. "read" .-> UI
-    CF -- "verify signature, pay fee" --> SC
-    CF -- "mirror after receipt" --> FS
+    UI -- "EIP-712 imzalı işlem" --> CF
+    Q -- "kişisel kayıt yedeği" --> FS
+    FS -. "okuma" .-> UI
+    CF -- "imzayı doğrula, ücreti öde" --> SC
+    CF -- "makbuzdan sonra kopyala" --> FS
     CF --> FCM
     CF --> GEM
     CF --> WX
-    C -- "scan QR" --> HOST
-    HOST -. "load history" .-> FS
-    HOST -. "read chain head" .-> SC
+    C -- "QR okut" --> HOST
+    HOST -. "geçmişi yükle" .-> FS
+    HOST -. "zincir başını oku" .-> SC
 ```
 
-How the work is split:
+Görev dağılımı:
 
-- **SQLite** is the farmer's own ledger. It works without a connection.
-- **Firestore** holds a backup of personal records and a fast, readable mirror of the on-chain records.
-  - The server manages the fields that come from the chain.
-  - Clients can change only a small set of listing and price fields that the security rules allow.
-- **Cloud Functions** act as the only writer to the contract (the relayer). They also run scheduled jobs: suggestions, delivery deadlines and notifications.
-- **The smart contract** is the source of truth for ownership and history.
-  - Direct personal identifiers are not written on-chain: names, phone numbers and parcel IDs. Product details are stored as hashes.
-  - Wallet addresses, quantities and prices are public on the test network. Activity can be linked to the same address.
+- **SQLite**, çiftçinin kendi muhasebesidir. Bağlantı olmadan çalışır.
+- **Firestore**, kişisel kayıtların yedeğini ve zincir kayıtlarının hızlı okunabilen bir kopyasını tutar.
+  - Zincirden gelen alanları sunucu yönetir.
+  - İstemci yalnızca güvenlik kurallarının izin verdiği sınırlı ilan ve fiyat alanlarını değiştirebilir.
+- **Cloud Functions**, sözleşmeye yazan tek bileşendir (relayer). Ayrıca zamanlanmış görevleri çalıştırır: öneriler, teslim süreleri ve bildirimler.
+- **Akıllı sözleşme**, sahiplik ve geçmiş için doğruluk kaynağıdır.
+  - İsim, telefon numarası ve parsel kimliği gibi doğrudan kişisel tanımlayıcılar zincire yazılmaz. Ürün ayrıntıları hash olarak saklanır.
+  - Cüzdan adresleri, miktarlar ve fiyatlar test ağında herkese açıktır. Aynı adrese ait işlemler birbiriyle ilişkilendirilebilir.
 
-The full description is in [docs/architecture.md](docs/architecture.md).
+Ayrıntılı açıklama: [docs/tr/architecture.md](docs/tr/architecture.md).
 
-## Technology Stack
+## Teknoloji Yığını
 
-| Layer | Technologies |
+| Katman | Teknolojiler |
 |---|---|
-| Mobile app | Flutter, Dart, sqflite, web3dart, flutter_secure_storage, Google ML Kit text recognition, mobile_scanner, qr_flutter |
-| Backend | Firebase Authentication, Cloud Firestore, Cloud Functions (Node.js 22, ethers v6), Cloud Messaging, Hosting |
-| Blockchain | Solidity 0.8, OpenZeppelin (AccessControl, EIP712, ECDSA), Hardhat, Polygon Amoy testnet |
-| AI | Gemini API with model fallback, a rule engine and an agronomic model (growing degree days, water balance, frost and disease-risk windows) |
-| Web | Static consumer verification page (HTML + ethers.js) |
-| Quality | Dart `flutter_test`, Node.js built-in test runner, Hardhat + Chai, ESLint |
+| Mobil uygulama | Flutter, Dart, sqflite, web3dart, flutter_secure_storage, Google ML Kit metin tanıma, mobile_scanner, qr_flutter |
+| Sunucu | Firebase Authentication, Cloud Firestore, Cloud Functions (Node.js 22, ethers v6), Cloud Messaging, Hosting |
+| Blokzincir | Solidity 0.8, OpenZeppelin (AccessControl, EIP712, ECDSA), Hardhat, Polygon Amoy test ağı |
+| Yapay zekâ | Model yedeklemeli Gemini API, kural motoru ve tarım modeli (büyüme derece-günü, su dengesi, don ve hastalık riski pencereleri) |
+| Web | Statik tüketici doğrulama sayfası (HTML + ethers.js) |
+| Kalite | Dart `flutter_test`, Node.js yerleşik test çalıştırıcısı, Hardhat + Chai, ESLint |
 
-## Blockchain-Based Traceability
+## Blokzincir Tabanlı İzlenebilirlik
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor F as Farmer
-    actor W as Wholesaler
+    actor F as Çiftçi
+    actor W as Toptancı
     participant R as Relayer (Cloud Function)
-    participant SC as Smart contract
-    participant DB as Firestore mirror
-    actor C as Consumer
+    participant SC as Akıllı sözleşme
+    participant DB as Firestore kopyası
+    actor C as Tüketici
 
-    F->>R: Harvest record, signed on device (EIP-712)
-    R->>SC: Record harvest: new batch, step 1
-    R->>DB: Mirror batch after receipt
-    W->>R: Signed offer (quantity, unit price)
-    R->>DB: Offer stored off-chain, no fee
-    F->>R: Signed approval of the offer
-    R->>SC: Approve sale: both signatures checked
-    SC-->>SC: Sub-batch created, locked to the seller
-    Note over SC: Buyer has 3 days to respond
-    alt Buyer confirms delivery
-        W->>R: Signed "received"
-        R->>SC: Confirm delivery: ownership moves to the buyer
-    else Buyer rejects
-        W->>R: Signed "not received"
-        R->>SC: Reject delivery: goods return to the seller's batch
-    else Deadline passes
-        F->>R: Signed cancellation
-        R->>SC: Cancel sale after deadline
+    F->>R: Hasat kaydı, cihazda imzalı (EIP-712)
+    R->>SC: Hasadı kaydet: yeni parti, 1. adım
+    R->>DB: Makbuzdan sonra partiyi kopyala
+    W->>R: İmzalı teklif (miktar, birim fiyat)
+    R->>DB: Teklif zincir dışında saklanır, ücret yok
+    F->>R: Teklifin imzalı onayı
+    R->>SC: Satışı onayla: iki imza da denetlenir
+    SC-->>SC: Alt parti oluşur, satıcıda kilitli kalır
+    Note over SC: Alıcının cevap için 3 günü var
+    alt Alıcı teslimi onaylar
+        W->>R: İmzalı "teslim aldım"
+        R->>SC: Teslimi onayla: sahiplik alıcıya geçer
+    else Alıcı reddeder
+        W->>R: İmzalı "almadım"
+        R->>SC: Teslimi reddet: mal satıcının partisine döner
+    else Süre dolar
+        F->>R: İmzalı iptal
+        R->>SC: Süre sonunda satışı iptal et
     end
-    R->>DB: Mirror updated after each receipt
-    C->>DB: Scans QR, page loads the history
-    C->>SC: Page reads the chain head and compares hashes in the browser
+    R->>DB: Her makbuzdan sonra kopya güncellenir
+    C->>DB: QR okutur, sayfa geçmişi yükler
+    C->>SC: Sayfa zincir başını okur, hash'leri tarayıcıda karşılaştırır
 ```
 
-Design points:
+Tasarım ilkeleri:
 
-- **Hash-linked steps.** Each step stores the hash of the previous one. Reordering or editing an earlier step changes the chain of hashes, and verification detects it.
-- **Two signatures per sale.** A sale needs the buyer's signed offer and the seller's signed approval. The relayer cannot produce either signature without the users' device keys.
-- **Replay protection.** Signed messages carry a random salt and an expiry time and are bound to the EIP-712 domain: contract address and chain ID.
-- **Partial sales** create a child batch that keeps a link to its parent batch. The full journey of the product therefore stays visible.
-- **Off-chain data, on-chain hashes.** Product details are hashed with a canonical JSON encoding. The app, the relayer and the verification page all implement the same encoding, and tests check that they agree.
+- **Hash ile bağlı adımlar.** Her adım bir önceki adımın hash'ini içerir. Önceki bir adımın sırası değiştirilir ya da düzenlenirse hash zinciri değişir ve doğrulama bunu tespit eder.
+- **Her satışta iki imza.** Satış için alıcının imzalı teklifi ve satıcının imzalı onayı gerekir. Relayer, kullanıcıların cihazlarındaki anahtarlar olmadan bu imzalardan hiçbirini üretemez.
+- **Tekrar oynatma koruması.** İmzalı mesajlar rastgele bir tuz (salt) ve son geçerlilik zamanı taşır; ayrıca EIP-712 alanına, yani sözleşme adresine ve zincir kimliğine bağlıdır.
+- **Kısmi satışlar**, ana partiye bağlantısını koruyan bir alt parti oluşturur. Böylece ürünün tüm yolculuğu görünür kalır.
+- **Zincir dışında veri, zincirde hash.** Ürün ayrıntıları kanonik bir JSON kodlamasıyla hash'lenir. Uygulama, relayer ve doğrulama sayfası aynı kodlamayı kullanır; testler bunların uyumlu olduğunu denetler.
 
-## AI-Assisted Decision Support
+## Yapay Zekâ Destekli Karar Desteği
 
-AgroAsistan keeps **calculation** and **language** separate:
+AgroAsistan **hesaplamayı** ve **dili** birbirinden ayırır:
 
-1. **Deterministic layer.** An agronomic model and a rule engine on the server produce every number and every warning:
-   - growing degree days and growth stage;
-   - water balance from evapotranspiration and rainfall;
-   - frost risk by growth stage;
-   - disease-favourable hours;
-   - spraying windows and cost changes.
-2. **Language layer.** Gemini rewrites these results in plain Turkish for the farmer. It may not add suggestions of its own:
-   - every suggestion must carry the ID of a rule that produced it;
-   - suggestions without a valid ID are dropped.
-3. **Fallbacks.** If a Gemini model is unavailable or rate-limited, the server tries the next one. If none answers, the rule-based text is still shown.
+1. **Deterministik katman.** Her sayıyı ve her uyarıyı sunucudaki tarım modeli ve kural motoru üretir:
+   - büyüme derece-günü ve gelişim evresi;
+   - buharlaşma-terleme ve yağıştan su dengesi;
+   - gelişim evresine göre don riski;
+   - hastalığa elverişli saatler;
+   - ilaçlama pencereleri ve maliyet değişimleri.
+2. **Dil katmanı.** Gemini bu sonuçları çiftçi için sade bir Türkçeyle yeniden yazar. Kendi önerisini ekleyemez:
+   - her öneri, onu üreten kuralın kimliğini taşımak zorundadır;
+   - geçerli kimliği olmayan öneriler atılır.
+3. **Yedekleme.** Bir Gemini modeli erişilemez durumdaysa ya da istek sınırına takılırsa sunucu sıradaki modeli dener. Hiçbiri cevap vermezse kural tabanlı metin yine gösterilir.
 
-The plant disease feature sends a photo and the crop name. The app does not attach the user's location or profile data to the request.
-The photo itself is not inspected or anonymised:
-- anything visible in the frame is sent as is;
-- embedded image metadata is not explicitly removed by the app.
+Bitki hastalığı özelliği bir fotoğraf ve ürün adını gönderir. Uygulama isteğe kullanıcının konumunu ya da profil bilgilerini eklemez.
+Fotoğrafın kendisi denetlenmez veya anonimleştirilmez:
+- karede görünen her şey olduğu gibi gönderilir;
+- uygulama gömülü görüntü metadata'sını açıkça silmez.
 
-There is a daily per-user limit, and the server reserves the quota in a Firestore transaction before calling the API.
+Kullanıcı başına günlük bir sınır vardır. Sunucu bu hakkı API'yi çağırmadan önce bir Firestore transaction'ı içinde ayırır.
 
-## Security Considerations
+## Güvenlik
 
-- **Keys stay on the device.** The user's signing key is generated on the phone and kept in Android Keystore-backed secure storage. The app does not send it to the server.
-- **Relayer key** is stored as a Firebase secret, not in the repository.
-- **Firestore security rules:**
-  - users can read and write only their own personal records;
-  - the server manages fields that come from the chain (ownership, quantities, step history) and offers;
-  - clients can change only limited listing and price fields on their own batches, and the read status of their notifications;
-  - public batch data is readable so that consumers can verify without an account.
-- **Server-side checks:** the relayer functions check the caller's identity, role and ownership before they send a transaction.
-- **Data minimisation:**
-  - names, phone numbers and parcel IDs are not written on-chain, but wallet addresses are public and linkable;
-  - the suggestion request is built without these identifiers;
-  - diagnosis photos are sent as taken (see above).
+- **Anahtarlar cihazda kalır.** Kullanıcının imza anahtarı telefonda üretilir ve Android Keystore destekli güvenli depoda tutulur. Uygulama anahtarı sunucuya göndermez.
+- **Relayer anahtarı** depoda değil, Firebase secret olarak saklanır.
+- **Firestore güvenlik kuralları:**
+  - kullanıcılar yalnızca kendi kişisel kayıtlarını okuyup yazabilir;
+  - zincirden gelen alanları (sahiplik, miktarlar, adım geçmişi) ve teklifleri sunucu yönetir;
+  - istemciler yalnızca kendi partilerindeki sınırlı ilan ve fiyat alanlarını ve bildirimlerinin okundu durumunu değiştirebilir;
+  - tüketicilerin hesapsız doğrulama yapabilmesi için parti verileri herkese açık olarak okunabilir.
+- **Sunucu tarafı denetimler:** relayer fonksiyonları, işlem göndermeden önce çağıranın kimliğini, rolünü ve sahipliğini denetler.
+- **Veri en aza indirme:**
+  - isim, telefon numarası ve parsel kimliği zincire yazılmaz, ancak cüzdan adresleri herkese açıktır ve ilişkilendirilebilir;
+  - öneri isteği bu tanımlayıcılar olmadan oluşturulur;
+  - teşhis fotoğrafları çekildiği haliyle gönderilir (yukarıya bakın).
 
-Details and known limitations: [docs/security.md](docs/security.md).
+Ayrıntılar ve bilinen sınırlamalar: [docs/tr/security.md](docs/tr/security.md).
 
-## Testing and Quality Assurance
+## Test ve Kalite Güvencesi
 
-The project has three automated test suites and a recorded end-to-end test session:
+Projede üç otomatik test paketi ve kayıt altına alınmış bir uçtan uca test oturumu vardır:
 
 - **Flutter (`flutter test`):**
-  - EIP-712 signature compatibility with the contract;
-  - offline bookkeeping and sync queue behaviour;
-  - trade analysis;
-  - price summaries;
-  - diagnosis parsing.
+  - sözleşmeyle EIP-712 imza uyumu;
+  - çevrimdışı muhasebe ve senkronizasyon kuyruğu davranışı;
+  - ticaret analizi;
+  - fiyat özetleri;
+  - teşhis sonucunun ayrıştırılması.
 - **Cloud Functions (`eslint` + `node --test`):**
-  - suggestion rules and the agronomic model;
-  - Gemini output validation;
-  - sale, refund and recovery flows using mocked contract and Firestore objects;
-  - hash compatibility with the app.
-- **Smart contract (Hardhat):**
-  - delivery confirmation and cancellation;
-  - signature checks;
-  - account recovery;
-  - relayer behaviour.
-- **End-to-end session on an Android emulator:** a full farmer → wholesaler → market journey on the test network, with synthetic demo accounts. Three sources were cross-checked at each step: SQLite, Firestore and the chain.
+  - öneri kuralları ve tarım modeli;
+  - Gemini çıktısının doğrulanması;
+  - sahte (mock) sözleşme ve Firestore nesneleriyle satış, iade ve kurtarma akışları;
+  - uygulamayla hash uyumu.
+- **Akıllı sözleşme (Hardhat):**
+  - teslim onayı ve iptal;
+  - imza denetimleri;
+  - hesap kurtarma;
+  - relayer davranışı.
+- **Android emülatöründe uçtan uca oturum:** test ağında, sentetik demo hesaplarla çiftçi → toptancı → market yolculuğunun tamamı. Her adımda üç kaynak karşılaştırıldı: SQLite, Firestore ve zincir.
 
-The end-to-end session found a critical bug: the server failed after a successful on-chain sale, so Firestore
-fell out of sync with the chain. The bug was fixed, a lint rule and a regression test were added to reduce the risk of regression, and the
-affected records were reconciled with a guarded one-time script.
-See [docs/testing.md](docs/testing.md).
+Uçtan uca oturum kritik bir hata buldu: zincirde başarılı olan bir satıştan sonra sunucu hata veriyor ve Firestore
+zincirle uyumsuz kalıyordu. Hata düzeltildi; regresyon riskini azaltmak için bir lint kuralı ve regresyon testi eklendi.
+Etkilenen kayıtlar korumalı, tek seferlik bir betikle uzlaştırıldı.
+Ayrıntılar: [docs/tr/testing.md](docs/tr/testing.md).
 
-## Project Status
+## Proje Durumu
 
-- **Academic prototype**, developed as a graduation project, 2026.
-- Runs on the **Polygon Amoy test network**. It has not been deployed to a production network, and no real money moves through it.
-- Tested on an Android emulator; iOS has not been tested.
-- The source code is private. Technical reviewers can request a walkthrough or demo.
+- Bitirme projesi olarak geliştirilmiş **akademik bir prototiptir** (2026).
+- **Polygon Amoy test ağında** çalışır. Üretim ağına yüklenmemiştir ve üzerinden gerçek para geçmez.
+- Android emülatöründe test edilmiştir; iOS test edilmemiştir.
+- Kaynak kodu private'tır. Teknik değerlendiriciler tanıtım veya demo talep edebilir.
 
-## About the Developer
+## Geliştirici Hakkında
 
-**Semih Kaan Çiler**, final-year Software Engineering student at Konya Technical University.
-Interested in mobile development, software architecture and secure systems.
+**Semih Kaan Çiler**, Konya Teknik Üniversitesi Yazılım Mühendisliği son sınıf öğrencisi.
+Mobil geliştirme, yazılım mimarisi ve güvenli sistemlerle ilgileniyor.
 
-Developed as a software engineering graduation project using AI-assisted development tools, with a focus on system design, feature integration, code review, testing, and technical documentation.
+Yazılım mühendisliği bitirme projesi olarak, yapay zekâ destekli geliştirme araçları kullanılarak geliştirilmiştir. Çalışmanın odağında sistem tasarımı, özelliklerin entegrasyonu, kod incelemesi, test ve teknik dokümantasyon yer almaktadır.
 
 - GitHub: [@semihkn0](https://github.com/semihkn0)
 
 ---
 
-<sub>Documentation © 2026 Semih Kaan Çiler. Product names and logos belong to their respective owners.</sub>
+<sub>Dokümantasyon © 2026 Semih Kaan Çiler. Ürün adları ve logolar ilgili sahiplerine aittir.</sub>
